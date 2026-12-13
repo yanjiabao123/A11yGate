@@ -1,0 +1,127 @@
+{
+  "generatedAt": "2026-12-13T11:31:44.602Z",
+  "pages": 18,
+  "labels": 100,
+  "layers": {
+    "self": {
+      "labeledViolations": 32,
+      "matchedViolations": 32,
+      "recall": 1,
+      "reported": 36,
+      "falsePositives": 0,
+      "falsePositiveRate": 0
+    },
+    "real": {
+      "labeledViolations": 26,
+      "matchedViolations": 26,
+      "recall": 1,
+      "reported": 29,
+      "falsePositives": 0,
+      "falsePositiveRate": 0
+    },
+    "clean": {
+      "reported": 0,
+      "pages": 3
+    }
+  },
+  "manualRate": 0.06451612903225806,
+  "manual": 2,
+  "total": 31,
+  "adjudication": {
+    "correct": 7,
+    "total": 7,
+    "rate": 1,
+    "detail": [
+      {
+        "id": "p01",
+        "page": "P04",
+        "expectAccepted": true,
+        "accepted": true,
+        "ok": true,
+        "codes": []
+      },
+      {
+        "id": "p02",
+        "page": "P01",
+        "expectAccepted": true,
+        "accepted": true,
+        "ok": true,
+        "codes": []
+      },
+      {
+        "id": "p03",
+        "page": "P03",
+        "expectAccepted": true,
+        "accepted": true,
+        "ok": true,
+        "codes": []
+      },
+      {
+        "id": "p04",
+        "page": "P03",
+        "expectAccepted": false,
+        "accepted": false,
+        "ok": true,
+        "codes": [
+          "NEW_VIOLATION"
+        ]
+      },
+      {
+        "id": "p05",
+        "page": "P04",
+        "expectAccepted": false,
+        "accepted": false,
+        "ok": true,
+        "codes": [
+          "TARGET_REMAINS",
+          "TARGET_REMAINS"
+        ]
+      },
+      {
+        "id": "p06",
+        "page": "P04",
+        "expectAccepted": false,
+        "accepted": false,
+        "ok": true,
+        "codes": [
+          "SET_CHANGED",
+          "SET_CHANGED",
+          "SET_CHANGED"
+        ]
+      },
+      {
+        "id": "p07",
+        "page": "P03",
+        "expectAccepted": false,
+        "accepted": false,
+        "ok": true,
+        "codes": [
+          "STRUCTURE_CHANGED"
+        ]
+      }
+    ]
+  },
+  "thresholds": {
+    "selfRecall": 0.98,
+    "selfFalsePositive": 0.02,
+    "realRecall": 0.9,
+    "realFalsePositive": 0.08,
+    "manualRate": 0.3,
+    "adjudicationRate": 1
+  },
+  "verdict": {
+    "selfRecall": true,
+    "selfFalsePositive": true,
+    "realRecall": true,
+    "realFalsePositive": true,
+    "cleanZero": true,
+    "manualRate": true,
+    "adjudication": true
+  },
+  "caveats": [
+    "匹配按「页 × 准则号 × 区」条数配对，不逐条对定位符。",
+    "自证层标签由造页清单给出，泛化层标签由埋点设计给出，均非盲标。",
+    "泛化层用 3 个仿真实页替代真实页快照，属弱证据；真实页需联网另存后重新标注。",
+    "标注为非穷尽子集，召回分母不是全页违规全集。"
+  ]
+}

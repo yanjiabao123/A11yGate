@@ -1,0 +1,16 @@
+{
+  "id": "p07",
+  "page": "P03",
+  "kind": "reject",
+  "expectCode": "STRUCTURE_CHANGED",
+  "note": "给输入框外面套一层 div 并调整嵌套。期望：拒绝，理由是会动定位符、裁决基线失效。",
+  "ops": [
+    {
+      "type": "restructure",
+      "locator": "body>main:nth-child(2)>form:nth-child(4)>div:nth-child(1)>input:nth-child(1)｜",
+      "path": "body>main:nth-child(2)>form:nth-child(4)>div:nth-child(1)",
+      "action": "wrap",
+      "wrapper": "div"
+    }
+  ]
+}

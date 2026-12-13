@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>编辑器工具条 · 图标示例</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #1a1a1a;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  a { color: #1f3b57; }
+  .site-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 32px; background: #1f3b57; }
+  .site-header .brand { color: #ffffff; font-size: 20px; font-weight: 700; }
+  .site-nav a { color: #ffffff; text-decoration: none; margin-left: 24px; }
+  main { max-width: 900px; padding: 32px; }
+  h1 { margin: 0 0 8px; font-size: 28px; }
+  h2 { margin: 24px 0 10px; font-size: 20px; }
+  .editor { border: 1px solid #e3e8ef; }
+  .toolbar { display: flex; gap: 4px; padding: 8px; background: #f5f7fa; border-bottom: 1px solid #e3e8ef; }
+  .toolbar button {
+    width: 34px; height: 34px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .paper { padding: 20px; background: #ffffff; }
+  .paper p { margin: 0 0 12px; color: #333333; }
+  footer { margin-top: 40px; padding: 20px 32px; background: #eef2f7; color: #3d4852; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">示例站 · 编辑器</span>
+  <nav class="site-nav" aria-label="主导航">
+    <a href="#doc">文稿</a>
+    <a href="#help">快捷键</a>
+  </nav>
+</header>
+
+<main>
+  <h1>文稿编辑器</h1>
+  <p>工具条上的八个图标对应八种格式操作，鼠标停在图标上会显示名称。</p>
+
+  <h2 id="doc">文稿</h2>
+  <div class="editor">
+    <div class="toolbar">
+      <button type="button" aria-label="加粗">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h6a4 4 0 0 1 0 8H5z" fill="#1f3b57"></path></svg>
+      </button>
+      <button type="button" aria-label="斜体">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 3h6v2h-2l-3 10h2v2H6v-2h2l3-10H9z" fill="#1f3b57"></path></svg>
+      </button>
+      <button type="button" aria-label="下划线">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 12V3h2v9a2 2 0 0 0 4 0V3h2v9a4 4 0 0 1-8 0zM5 17h10v1H5z" fill="#1f3b57"></path></svg>
+      </button>
+      <button type="button" aria-label="插入列表">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4h9v2H7zM7 9h9v2H7zM7 14h9v2H7zM3 4h2v2H3zM3 9h2v2H3zM3 14h2v2H3z" fill="#1f3b57"></path></svg>
+      </button>
+      <button type="button" aria-label="插入链接">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 12a4 4 0 0 1 0-6l1-1a4 4 0 0 1 6 6l-1 1h-2l1-1a2 2 0 0 0-3-3l-1 1a2 2 0 0 0 0 3zM12 8a4 4 0 0 1 0 6l-1 1a4 4 0 0 1-6-6l1-1h2l-1 1a2 2 0 0 0 3 3l1-1a2 2 0 0 0 0-3z" fill="#1f3b57"></path></svg>
+      </button>
+      <button type="button" aria-label="撤销">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8h8a4 4 0 0 1 0 8H8v-2h4a2 2 0 0 0 0-4H4l3-3z" fill="#1f3b57"></path></svg>
+      </button>
+      <button type="button" aria-label="重做">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h8a4 4 0 0 1 0 8H8v-2h4a2 2 0 0 0 0-4H4l3-3z" fill="#a8a8a8"></path></svg>
+      </button>
+      <button type="button" aria-label="删除线">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9h12v2H4zM6 5h8v2H6zM6 13h8v2H6z" fill="#aaaaaa"></path></svg>
+      </button>
+    </div>
+    <div class="paper">
+      <p>正文示例：这一段用来验证工具栏图标的对比度，文字本身按正常颜色排。</p>
+      <p>第二段说明工具条的分组规则：格式一组，编辑一组，两组之间没有分隔线。</p>
+    </div>
+  </div>
+
+  <div role="button" tabindex="-1" aria-label="删除这一节" style="display:inline-block;margin-top:16px;padding:8px 14px;background:#f5f7fa;color:#1a1a1a;border-radius:4px;">删除这一节</div>
+
+  <h2 id="help">快捷键</h2>
+  <p>加粗是 Ctrl 加 B，斜体是 Ctrl 加 I，撤销与重做分别是 Ctrl 加 Z 与 Ctrl 加 Y。</p>
+</main>
+
+<footer>
+  <p>编辑器示例页，工具条图标仅作审计演示。</p>
+</footer>
+</body>
+</html>

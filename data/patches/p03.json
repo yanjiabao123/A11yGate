@@ -1,0 +1,15 @@
+{
+  "id": "p03",
+  "page": "P03",
+  "kind": "accept",
+  "note": "给 placeholder-only 的手机号输入框补可及名称。期望：接受，3.3.2 少 1 条（另一条仍在，按残留算）。",
+  "ops": [
+    {
+      "locator": "body>main:nth-child(2)>form:nth-child(4)>div:nth-child(1)>input:nth-child(1)｜",
+      "path": "body>main:nth-child(2)>form:nth-child(4)>div:nth-child(1)>input:nth-child(1)",
+      "property": "aria-label",
+      "from": null,
+      "to": "手机号"
+    }
+  ]
+}

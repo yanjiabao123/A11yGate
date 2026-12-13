@@ -1,0 +1,56 @@
+{
+  "generatedAt": "2026-12-06T13:58:17.336Z",
+  "inputs": {
+    "a": "data/labels/blind/A.csv",
+    "b": "data/labels/blind/B.csv",
+    "arbitration": "data/labels/blind/arbitration.csv"
+  },
+  "labeling": {
+    "rowsA": 38,
+    "rowsB": 36,
+    "keys": 24,
+    "agreed": 22,
+    "disputed": 2,
+    "arbitrated": 2,
+    "invalidRows": 0
+  },
+  "layers": {
+    "real": {
+      "pages": 3,
+      "labeledViolations": 25,
+      "matched": 25,
+      "recall": 1,
+      "reported": 33,
+      "falsePositive": 5,
+      "falsePositiveRate": 0.15151515151515152
+    },
+    "web": {
+      "pages": 0,
+      "labeledViolations": 0,
+      "matched": 0,
+      "recall": null,
+      "reported": 0,
+      "falsePositive": 0,
+      "falsePositiveRate": null
+    },
+    "all": {
+      "pages": 3,
+      "labeledViolations": 25,
+      "matched": 25,
+      "recall": 1,
+      "reported": 33,
+      "falsePositive": 5,
+      "falsePositiveRate": 0.15151515151515152
+    }
+  },
+  "verdict": {
+    "recall": true,
+    "falsePositive": false,
+    "arbitrationDone": true
+  },
+  "caveats": [
+    "匹配按「页 × 准则号 × 区」条数配对，不逐条对定位符（标注人写的是元素描述）。",
+    "只有 zone 对不上的 (页 × 准则) 才需要仲裁；仲裁表里 decision_count 必须与实际条数一致。",
+    "真实页若含 oklch()/color-mix() 等现代颜色语法，1.4.3 会落待人工，不计入召回分母。"
+  ]
+}

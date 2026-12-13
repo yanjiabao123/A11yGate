@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>合规页 02 · 标准表单页</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #1a1a1a;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  a { color: #1f3b57; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 8px; top: 8px; padding: 6px 10px; background: #fff; border: 2px solid #1f3b57; }
+  .site-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 32px; background: #1f3b57; }
+  .site-header .brand { color: #ffffff; font-size: 20px; font-weight: 700; }
+  .site-nav a { color: #ffffff; text-decoration: none; margin-left: 24px; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px; }
+  h1 { margin: 0 0 8px; font-size: 28px; }
+  h2 { margin: 24px 0 10px; font-size: 20px; }
+  form { margin-top: 16px; }
+  .field { margin-bottom: 18px; }
+  .field label { display: block; margin-bottom: 4px; font-weight: 700; color: #1a1a1a; }
+  .field input, .field select {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 16px;
+    color: #1a1a1a;
+    background: #ffffff;
+    border: 1px solid #767676;
+    border-radius: 4px;
+  }
+  .field .help { margin: 4px 0 0; color: #4a525a; font-size: 14px; }
+  .field .error-text { margin: 4px 0 0; color: #b00020; font-size: 14px; }
+  .field input[aria-invalid="true"] { border-color: #b00020; border-width: 2px; }
+  .actions { display: flex; gap: 12px; margin-top: 8px; }
+  .btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    color: #ffffff;
+    background: #1f3b57;
+    border: 1px solid #1f3b57;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .btn.secondary { color: #1f3b57; background: #ffffff; }
+  footer { margin-top: 40px; padding: 20px 32px; background: #eef2f7; color: #3d4852; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主内容</a>
+<header class="site-header">
+  <span class="brand">示例站 · 账号</span>
+  <nav class="site-nav" aria-label="主导航">
+    <a href="#form">报名表单</a>
+    <a href="#help">填写说明</a>
+  </nav>
+</header>
+
+<main id="main">
+  <h1>活动报名</h1>
+  <p>这一页是合规表单：每个控件都有 label[for]，错误态有文字并用 aria-describedby 关联，按钮都有名称。</p>
+
+  <h2 id="form">报名信息</h2>
+  <form action="#" method="post">
+    <div class="field">
+      <label for="name">姓名</label>
+      <input id="name" name="name" type="text" autocomplete="name" value="张三">
+    </div>
+
+    <div class="field">
+      <label for="phone">手机号</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" value="138" aria-invalid="true" aria-describedby="phone-error">
+      <p class="error-text" id="phone-error">手机号要 11 位，当前只有 3 位。</p>
+    </div>
+
+    <div class="field">
+      <label for="city">所在城市</label>
+      <select id="city" name="city">
+        <option value="bj">北京</option>
+        <option value="sh">上海</option>
+        <option value="hz">杭州</option>
+      </select>
+      <p class="help" id="city-help">只用于安排线下场地，不对外公开。</p>
+    </div>
+
+    <div class="field">
+      <label for="note">补充说明（可选）</label>
+      <input id="note" name="note" type="text" aria-describedby="note-help">
+      <p class="help" id="note-help">可以填 dietary 要求或无障碍需求。</p>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="submit">提交报名</button>
+      <button class="btn secondary" type="button" aria-expanded="false" aria-controls="advanced">展开高级选项</button>
+    </div>
+  </form>
+
+  <h2 id="help">填写说明</h2>
+  <p>提交后可以改，改到截止时间为止。</p>
+</main>
+
+<footer>
+  <p>合规表单示例，样式全部内联，不产生外部请求。</p>
+</footer>
+</body>
+</html>

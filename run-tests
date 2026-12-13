@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# 一条命令跑全部：逻辑层 + 五道门禁 + 指标。输出同时落 evidence/final.txt。
+# 用法：./run-tests          （Git Bash / WSL）
+#       .\run-tests.cmd      （Windows 命令行）
+set -uo pipefail
+cd "$(dirname "$0")"
+
+FAILED=0
+run() {
+  local name="$1"
+  shift
+  echo
+  echo "=== ${name} ==="
+  if "$@"; then
+    echo "--- ${name}：PASS"
+  else
+    echo "--- ${name}：FAIL"
+    FAILED=1
+  fi
+}
+
+{
+  echo "A11yGate 全量测试 · $(date '+%Y-%m-%d %H:%M:%S')"
+  run "1/7 逻辑层 node --test" node --test
+  run "2/7 P1 门禁（12 页计数 + 幂等 + 注册表 + 去重）" node tools/verify-p1.mjs
+  run "3/7 P2 门禁（三栏 + 描边 + 四态）" node tools/verify-p2.mjs
+  run "4/7 P3 门禁（裁决 7 版 + 导出 + 回归）" node tools/verify-p3.mjs
+  run "5/7 指标（两层指标 + 待人工率 + 裁决正确率）" node tools/metrics.mjs
+  run "6/7 P4 门禁（数据集 + 耗时分档）" node tools/verify-p4.mjs
+  run "7/7 P5 门禁（文档 + 映射表 + 自检）" node tools/verify-p5.mjs
+
+  echo
+  echo "=== 收尾自检：用工具审自己的界面（R-A11Y-19）==="
+  node src/cli.mjs src/ui/index.html --json > evidence/self-audit.json 2>/dev/null
+  node -e '
+    const report = JSON.parse(require("node:fs").readFileSync("evidence/self-audit.json", "utf8"));
+    const { violation, bySeverity, hint, manual } = report.counts;
+    console.log(`自检：违规 ${violation}（高 ${bySeverity.high} / 中 ${bySeverity.mid} / 低 ${bySeverity.low}）· 提示 ${hint} · 待人工 ${manual}`);
+    const ok = bySeverity.high === 0 && bySeverity.mid === 0;
+    console.log(ok ? "--- 自检：PASS" : "--- 自检：FAIL");
+    process.exit(ok ? 0 : 1);
+  ' || FAILED=1
+
+  echo
+  if [ "$FAILED" -eq 0 ]; then echo "全部通过。"; else echo "有门禁未通过，见上面 FAIL 行。"; fi
+} 2>&1 | tee evidence/final.txt
+
+exit "$FAILED"

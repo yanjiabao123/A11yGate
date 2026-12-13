@@ -1,0 +1,24 @@
+{
+  "id": "p04",
+  "page": "P03",
+  "kind": "reject",
+  "expectCode": "NEW_VIOLATION",
+  "note": "修好手机号输入框的同时，顺手把省份下拉的 id 清空（target:false），label[for] 失联 → 新引入 3.3.2。期望：拒绝，原因指向 3.3.2。",
+  "ops": [
+    {
+      "locator": "body>main:nth-child(2)>form:nth-child(4)>div:nth-child(1)>input:nth-child(1)｜",
+      "path": "body>main:nth-child(2)>form:nth-child(4)>div:nth-child(1)>input:nth-child(1)",
+      "property": "aria-label",
+      "from": null,
+      "to": "手机号"
+    },
+    {
+      "locator": "body>main:nth-child(2)>form:nth-child(4)>div:nth-child(6)>select:nth-child(2)｜浙江 江苏 上海",
+      "path": "body>main:nth-child(2)>form:nth-child(4)>div:nth-child(6)>select:nth-child(2)",
+      "property": "id",
+      "from": "province",
+      "to": "",
+      "target": false
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>教务系统 · 仿真实页 03</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #1a1a1a;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  a { color: #1f3b57; }
+  .site-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 28px; background: #12304a; }
+  .site-header .brand { color: #ffffff; font-size: 18px; font-weight: 700; }
+  .site-nav a { color: #ffffff; text-decoration: none; margin-left: 18px; font-size: 14px; }
+  main { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 24px 28px; }
+  .side h2 { font-size: 15px; margin: 0 0 8px; color: #12304a; }
+  .side ul { margin: 0 0 18px; padding-left: 16px; font-size: 14px; }
+  .side li { margin-bottom: 6px; }
+  h1 { margin: 0 0 6px; font-size: 24px; }
+  h2 { margin: 22px 0 8px; font-size: 19px; }
+  p { margin: 0 0 10px; color: #333333; }
+  form { margin: 12px 0 0; padding: 16px; background: #f5f7fa; border: 1px solid #dfe5ea; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .field input, .field select {
+    width: 100%; max-width: 320px; padding: 7px 9px; font-size: 15px;
+    border: 1px solid #cccccc; border-radius: 4px; background: #ffffff; color: #1a1a1a;
+  }
+  .field input.bad { border-color: #b3261e; }
+  .actions { display: flex; gap: 10px; }
+  .actions button { padding: 8px 16px; font-size: 15px; color: #ffffff; background: #12304a; border: 0; border-radius: 4px; cursor: pointer; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  th, td { padding: 7px 9px; border: 1px solid #dfe5ea; font-size: 14px; text-align: left; }
+  th { background: #f5f7fa; }
+  .status { color: #5a6169; font-size: 13px; }
+  footer { margin-top: 28px; padding: 16px 28px; background: #eef2f7; color: #3d4852; font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">示例大学 · 教务系统</span>
+  <nav class="site-nav" aria-label="功能">
+    <a href="#query">成绩查询</a>
+    <a href="#plan">培养方案</a>
+    <a href="#help">使用帮助</a>
+  </nav>
+</header>
+
+<main>
+  <aside class="side">
+    <h2>我的教务</h2>
+    <ul>
+      <li><a href="#query">本学期成绩</a></li>
+      <li><a href="#plan">选课记录</a></li>
+      <li><a href="#help">毕业审核</a></li>
+    </ul>
+    <h2>常用</h2>
+    <ul>
+      <li><a href="#query">成绩复核申请</a></li>
+      <li><a href="#help">联系方式</a></li>
+    </ul>
+  </aside>
+
+  <div>
+    <h1 id="query">本学期成绩查询</h1>
+    <p>输入学号与年份查询，成绩以教务库为准，页面缓存一小时。</p>
+
+    <h2>查询条件</h2>
+    <form action="#" method="post">
+      <div class="field">
+        <label for="sid">学号</label>
+        <input id="sid" name="sid" type="text" value="24001360105">
+      </div>
+      <div class="field">
+        <label for="year">学年</label>
+        <select id="year" name="year">
+          <option value="2025-2026">2025-2026</option>
+          <option value="2024-2025">2024-2025</option>
+        </select>
+      </div>
+      <div class="field">
+        <input id="token" name="token" type="text" value="" aria-invalid="true">
+      </div>
+      <div class="field">
+        <label for="term">学期</label>
+        <input id="term" name="term" type="text" class="bad" value="春季">
+      </div>
+      <div class="actions">
+        <button type="submit">查询</button>
+        <button type="button" aria-expanded="yes">展开筛选</button>
+      </div>
+    </form>
+
+    <h2 id="plan">成绩列表</h2>
+    <table>
+      <thead>
+        <tr><th>课程</th><th>学分</th><th>成绩</th><th>备注</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>人工智能工程实践</td><td>3</td><td>92</td><td>优秀</td></tr>
+        <tr><td>数据结构与算法</td><td>4</td><td>88</td><td>良好</td></tr>
+        <tr><td>编译原理</td><td>3</td><td>85</td><td>良好</td></tr>
+      </tbody>
+    </table>
+    <p class="status">数据来源：教务库快照，最近更新 2026-03-02 08:00。</p>
+
+    <h2 id="retake">重修申请</h2>
+    <p class="status">重修申请每学期开放两周，逾期不再受理。</p>
+    <p><a href="#plan">点击这里</a></p>
+    <div class="actions">
+      <div role="button" tabindex="0"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="#12304a"></rect></svg></div>
+    </div>
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='80'%3E%3Crect width='300' height='80' fill='%23dfe5ea'/%3E%3C/svg%3E" width="300" height="80">
+
+    <h2 id="help">使用帮助</h2>
+    <p>查询不到成绩时先确认学年与学期，再联系学院教务员。</p>
+    <p><a href="#help" tabindex="2">查看常见问题</a></p>
+  </div>
+</main>
+
+<footer>
+  <p>教务系统 · 仿真实页示例，样式内联，不产生外部请求。</p>
+</footer>
+</body>
+</html>

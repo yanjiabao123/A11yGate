@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>课程资源中心 · 仿真实页 01</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #1a1a1a;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  a { color: #1f3b57; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 28px; background: #12304a; }
+  .topbar .brand { color: #ffffff; font-size: 18px; font-weight: 700; }
+  .topbar nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .topbar nav a { color: #ffffff; text-decoration: none; font-size: 14px; }
+  .search { display: flex; gap: 8px; align-items: center; }
+  .search input { padding: 6px 8px; font-size: 14px; border: 1px solid #b8c2cc; border-radius: 4px; }
+  .search button { padding: 6px 12px; font-size: 14px; color: #ffffff; background: #2f6f4f; border: 0; border-radius: 4px; }
+  .hero { background: #eef2f7; padding: 28px; }
+  .hero h1 { margin: 0 0 8px; font-size: 26px; }
+  .hero p { margin: 0; color: #3d4852; }
+  main { padding: 24px 28px; }
+  h2 { margin: 20px 0 10px; font-size: 20px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { padding: 14px; background: #ffffff; border: 1px solid #dfe5ea; }
+  .card h3 { margin: 8px 0 6px; font-size: 16px; }
+  .card p { margin: 0 0 6px; color: #333333; font-size: 14px; }
+  .card .meta { color: #777777; font-size: 14px; }
+  .toolbar { display: flex; gap: 10px; margin: 8px 0 0; }
+  .icon-btn {
+    width: 34px; height: 34px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #ffffff; border: 1px solid #767676; border-radius: 6px; cursor: pointer;
+  }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { padding: 8px 10px; border: 1px solid #dfe5ea; font-size: 14px; text-align: left; }
+  th { background: #f5f7fa; color: #1a1a1a; }
+  footer { margin-top: 32px; padding: 18px 28px; background: #eef2f7; color: #3d4852; font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">示例大学 · 课程资源中心</span>
+  <nav aria-label="主导航">
+    <a href="#courses">课程</a>
+    <a href="#notice">通知</a>
+    <a href="#schedule">课表</a>
+    <a href="#grades">成绩</a>
+    <a href="#labs">实验</a>
+    <a href="#library">资料</a>
+    <a href="#faq">答疑</a>
+    <a href="#contact">联系</a>
+    <a href="#about">关于</a>
+    <a href="#help">帮助</a>
+    <a href="#policy">条款</a>
+    <a href="#access">无障碍</a>
+  </nav>
+  <div class="search">
+    <input type="search" name="kw" placeholder="搜索课程或资料">
+    <button type="submit">搜索</button>
+  </div>
+</header>
+
+<section class="hero" id="courses">
+  <h1>2026 春季课程资源</h1>
+  <p>本页汇总课程资料、实验预约与成绩查询入口，学期内每周更新一次。</p>
+</section>
+
+<main>
+  <h2>本周更新</h2>
+  <div class="cards">
+    <article class="card">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='160'%3E%3Crect width='360' height='160' fill='%23cfd9e3'/%3E%3C/svg%3E" width="360" height="160">
+      <h3>人工智能工程实践</h3>
+      <p>第 12 周开始答辩彩排，材料四件套齐全才排。</p>
+      <p class="meta">更新于 3 月 2 日</p>
+      <div class="toolbar">
+        <div class="icon-btn" role="button" tabindex="0"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="#12304a" stroke-width="2"></path></svg></div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='160'%3E%3Crect width='360' height='160' fill='%23dbe4ef'/%3E%3C/svg%3E" width="360" height="160" alt="课程封面：代码与图表">
+      <h3>数据结构与算法</h3>
+      <p>第五次作业已发布，截止到本周日二十三点。</p>
+      <p class="meta">更新于 3 月 1 日</p>
+    </article>
+    <article class="card">
+      <h3>编译原理</h3>
+      <p>实验二需要自带笔记本，机房只提供显示器。</p>
+      <p class="meta">更新于 2 月 28 日</p>
+    </article>
+  </div>
+
+  <h2 id="notice">通知列表</h2>
+  <table>
+    <thead>
+      <tr><th>日期</th><th>标题</th><th>状态</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>03-02</td><td><a href="#notice">答辩时间安排表发布</a></td><td>未读</td></tr>
+      <tr><td>03-01</td><td><a href="#notice">机房周末开放时间调整</a></td><td>已读</td></tr>
+      <tr><td>02-28</td><td><a href="#notice">补交材料受理说明</a></td><td>已读</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="labs">实验预约</h2>
+  <h4>预约规则</h4>
+  <p>预约前请确认实验室编号，编号错误会被驳回，当天可再约一次。</p>
+  <p class="meta">这条补充说明按正文颜色渲染，属于公告栏里的次要信息。</p>
+  <p><a href="#labs">这里</a></p>
+  <div class="toolbar">
+    <div class="icon-btn" role="button" tabindex="0" aria-pressed="yes"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" fill="#12304a"></rect></svg></div>
+  </div>
+
+  <h2 id="help">帮助</h2>
+  <p>账号问题请走统一认证入口，课程问题在答疑区提。</p>
+</main>
+
+<footer id="contact">
+  <p>课程资源中心 · 仿真实页示例，图片为内联 SVG，不产生外部请求。</p>
+  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='32'%3E%3Crect width='120' height='32' fill='%23cfd9e3'/%3E%3C/svg%3E" width="120" height="32">
+</footer>
+</body>
+</html>

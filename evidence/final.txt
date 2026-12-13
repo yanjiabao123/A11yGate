@@ -1,0 +1,190 @@
+A11yGate 全量测试 · 2026-12-13 11:29:01
+
+=== 1/7 逻辑层 node --test ===
+✔ 路径不存在 → PAGE_LOAD_FAILED (1.578006ms)
+✔ 0 字节 → PAGE_EMPTY (1.746108ms)
+✔ 非 UTF-8 → PAGE_ENCODING (0.616825ms)
+✔ 超过体积上限 → 记 sizeLimitExceeded，不静默放过 (0.819559ms)
+✔ 非回环地址直接拒，不进浏览器 (0.346259ms)
+✔ 正常一页：只读复算相等，快照哈希落进 meta (1.017246ms)
+✔ 边界 4.48：#777777 16px 正常文本判违规，四字段齐全 (6.128619ms)
+✔ 边界 4.54：#767676 不判违规，原始比值 4.54 (0.650105ms)
+✔ 边界 3.03：#949494 24px 大字过线，不判违规 (1.064947ms)
+✔ 边界 2.85：#999999 24px 大字判违规，期望值走大字档 3.0 (0.633059ms)
+✔ 大字与字重分支：同一颜色 18.66px 时，700 走大字档不报、400 走正常档报 (1.080029ms)
+✔ 同一颜色分落两档：#8a8a8a 16px 报违规，24px 不报 (0.655303ms)
+✔ 建议色：#777777 下调到 #767676，代回比值 4.54 且严格达标 (0.961401ms)
+✔ 待人工：背景是渐变时落 manual，四个字段仍齐且不计违规 (0.713951ms)
+✔ 配置化：只改 rules.json 的 normalTextRatio，同一颜色不再违规 (0.891066ms)
+✔ 十条规则都注册且都能跑 (9.81076ms)
+✔ 每条命中四字段齐全，且带 path (2.201371ms)
+✔ 区只有三种，违规必须有档次，提示与待人工不带档次 (53.604253ms)
+✔ 十条准则各自都能被这份快照踩到 (2.976123ms)
+✔ 去重后仍满足三区计数自洽 (3.79501ms)
+✔ 定位符幂等：同一快照跑两次集合完全相等 (1.402353ms)
+✔ 补丁：改样式与改属性都算合法操作 (1.455052ms)
+✔ 补丁：结构性操作直接拒，理由记 STRUCTURE_CHANGED 的来源 (0.23953ms)
+✔ 补丁：不在白名单里的属性也按结构性拒，不当成样式硬套 (0.16622ms)
+✔ 补丁：缺 path / locator 记错误，不下发浏览器 (0.272499ms)
+✔ 裁定：改判违规进违规区，判通过从三区移除，计数重算 (0.630225ms)
+✔ 裁定：定位符对不上记过期，条目留在待人工不动数 (0.225197ms)
+✔ 裁定：文件坏了整体回退，一个数都不改 (0.154902ms)
+✔ 回归：修复 + 残留 = 基线，新增 + 残留 = 本次 (0.400711ms)
+✔ 导出：Markdown 四段齐全，数字与结果模型一致 (1.145598ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 565.640934
+--- 1/7 逻辑层 node --test：PASS
+
+=== 2/7 P1 门禁（12 页计数 + 幂等 + 注册表 + 去重） ===
+PASS  清单可解析  —  12 页
+PASS  P01 计数  —  违规 4 / 提示 0 / 待人工 0
+PASS  P01 幂等  —  两次计数与定位符相同
+PASS  P02 计数  —  违规 5 / 提示 1 / 待人工 0
+PASS  P02 幂等  —  两次计数与定位符相同
+PASS  P03 计数  —  违规 4 / 提示 0 / 待人工 0
+PASS  P03 幂等  —  两次计数与定位符相同
+PASS  P04 计数  —  违规 5 / 提示 0 / 待人工 0
+PASS  P04 幂等  —  两次计数与定位符相同
+PASS  P05 计数  —  违规 3 / 提示 1 / 待人工 0
+PASS  P05 幂等  —  两次计数与定位符相同
+PASS  P06 计数  —  违规 3 / 提示 0 / 待人工 0
+PASS  P06 幂等  —  两次计数与定位符相同
+PASS  P07 计数  —  违规 0 / 提示 0 / 待人工 3
+PASS  P07 幂等  —  两次计数与定位符相同
+PASS  P08 计数  —  违规 1 / 提示 0 / 待人工 2
+PASS  P08 幂等  —  两次计数与定位符相同
+PASS  P09 计数  —  违规 2 / 提示 1 / 待人工 0
+PASS  P09 幂等  —  两次计数与定位符相同
+PASS  P10 计数  —  违规 3 / 提示 1 / 待人工 0
+PASS  P10 幂等  —  两次计数与定位符相同
+PASS  P11 计数  —  违规 2 / 提示 0 / 待人工 0
+PASS  P11 幂等  —  两次计数与定位符相同
+PASS  P12 计数  —  违规 0 / 提示 0 / 待人工 0
+PASS  P12 幂等  —  两次计数与定位符相同
+PASS  故障页齐备  —  12 页
+PASS  注册表 10/10  —  active 10 / planned 10
+PASS  规则体内无阈值字面量  —  剔除注释后命中 0 处
+PASS  逻辑层不依赖 playwright  —  0 处
+PASS  node --test  —  30 pass / 0 fail / 591 ms
+PASS  测试时长 ≤10s  —  591 ms
+PASS  P11 去重  —  无重复定位符，且存在命中次数 >1 的条目
+PASS  P04 顺序无关  —  三档分布相同 {"high":5,"mid":0,"low":0}
+
+33 通过 / 0 未通过
+PASS
+--- 2/7 P1 门禁（12 页计数 + 幂等 + 注册表 + 去重）：PASS
+
+=== 3/7 P2 门禁（三栏 + 描边 + 四态） ===
+PASS  服务可启动  —  端口 3212
+PASS  三区互不交叉  —  5 条各归一个区
+PASS  四字段齐全  —  5 条
+PASS  每条命中都有版面盒子  —  5 条都解到了 DOM
+PASS  三区之和 = 总数  —  5
+PASS  运行期外部请求 0  —  request 总数 1
+PASS  两次 DOM 快照哈希相等  —  58488fd47e7e
+PASS  空列表态  —  首屏给的是"还没有页面"引导，不是空白三栏
+PASS  加载中态  —  审计期间显示"正在启动浏览器"
+PASS  三栏计数与接口一致  —  {"violation":5,"hint":0,"manual":0}
+PASS  逐条描边落点正确  —  5 条全部对齐（误差 ≤1 px）
+PASS  高亮不写被测文档  —  文件 sha256 前后相等
+PASS  待人工区可切换  —  3 条待人工
+PASS  无结果态  —  0 违规时给"这一页十条都过了"，不用空表格
+PASS  四类空错态截图  —  空列表 / 加载中 / 加载失败 / 无结果
+
+15 通过 / 0 未通过
+PASS
+--- 3/7 P2 门禁（三栏 + 描边 + 四态）：PASS
+
+=== 4/7 P3 门禁（裁决 7 版 + 导出 + 回归） ===
+PASS  p01 接受  —  副本违规 4 < 基线 5
+PASS  p01 一次裁决 ≤1.6s  —  489 ms（基线 382 + 副本 105）
+PASS  p01 原文件未被改写  —  sha256 前后相等
+PASS  p02 接受  —  副本违规 3 < 基线 4
+PASS  p02 一次裁决 ≤1.6s  —  403 ms（基线 272 + 副本 130）
+PASS  p02 原文件未被改写  —  sha256 前后相等
+PASS  p03 接受  —  副本违规 3 < 基线 4
+PASS  p03 一次裁决 ≤1.6s  —  222 ms（基线 162 + 副本 59）
+PASS  p03 原文件未被改写  —  sha256 前后相等
+PASS  p04 拒绝·NEW_VIOLATION  —  3.3.2
+PASS  p04 一次裁决 ≤1.6s  —  238 ms（基线 159 + 副本 77）
+PASS  p04 原文件未被改写  —  sha256 前后相等
+PASS  p05 拒绝·TARGET_REMAINS  —  1.4.3 1.4.3
+PASS  p05 一次裁决 ≤1.6s  —  262 ms（基线 174 + 副本 86）
+PASS  p05 原文件未被改写  —  sha256 前后相等
+PASS  p06 拒绝·SET_CHANGED  —  1.4.3 1.4.3 1.4.3
+PASS  p06 一次裁决 ≤1.6s  —  261 ms（基线 174 + 副本 85）
+PASS  p06 原文件未被改写  —  sha256 前后相等
+PASS  p07 拒绝·STRUCTURE_CHANGED  —  -
+PASS  p07 一次裁决 ≤1.6s  —  162 ms（基线 161 + 副本 0）
+PASS  p07 原文件未被改写  —  sha256 前后相等
+PASS  拒绝原因指向 3.3.2  —  3.3.2 body>main:nth-child(2)>form:nth-child(4)>div:nth-child(6)>select:nth-child(2)｜
+PASS  导出 JSON + Markdown  —  两份文件都在
+PASS  导出字段完整率 100%  —  5 条四字段齐
+PASS  Markdown 四段结构  —  ## 一、概览 / ## 二、非功能核对 / ## 三、三区清单
+PASS  报告数字与 JSON 一致  —  违规 5
+PASS  回归 修复2/新增0/残留3  —  算术校验 true
+PASS  被拒补丁不落文件  —  4 版被拒，均未写文件
+
+28 通过 / 0 未通过
+PASS
+--- 4/7 P3 门禁（裁决 7 版 + 导出 + 回归）：PASS
+
+=== 5/7 指标（两层指标 + 待人工率 + 裁决正确率） ===
+页数 18 · 标注 100 行
+自证层：召回 32/32 = 100.0%，误报 0/36 = 0.0%
+泛化层：召回 26/26 = 100.0%，误报 0/29 = 0.0%
+合规页：3 页共报 0 条（要求 0）
+待人工率（真实页）：2/31 = 6.5%
+裁决正确率：7/7 = 100.0%
+判据：selfRecall=PASS  selfFalsePositive=PASS  realRecall=PASS  realFalsePositive=PASS  cleanZero=PASS  manualRate=PASS  adjudication=PASS
+--- 5/7 指标（两层指标 + 待人工率 + 裁决正确率）：PASS
+
+=== 6/7 P4 门禁（数据集 + 耗时分档） ===
+PASS  故障页 12 个  —  P01.html P02.html P03.html P04.html P05.html P06.html P07.html P08.html P09.html P10.html P11.html P12.html
+PASS  合规页 3 个  —  C01.html C02.html C03.html
+PASS  真实页快照 ≥3 个  —  R01.html R02.html R03.html（本期为仿真实页，报告需注明）
+PASS  补丁样本 7 版  —  p01.json p02.json p03.json p04.json p05.json p06.json p07.json
+PASS  标注 ≥80 行  —  100 行
+PASS  每页都有标注  —  18 页
+PASS  真实页离线快照 ≥3 份  —  W01.html W02.html W03.html（抽查结果见 evidence/real-pages.json，不进指标分母）
+PASS  浏览器可启动  —  Playwright 自带 Chromium
+PASS  合规页 0 违规 0 提示 0 待人工  —  3 页全零
+PASS  真实页待人工率 ≤30%  —  2/31 = 6.5%
+PASS  单页审计耗时分档达标  —  常规页 ≤800 ms；边界页 P12 1927ms（上限 2000 ms）；逐页实测见 evidence/perf.json
+PASS  七条指标判据全过  —  {"selfRecall":true,"selfFalsePositive":true,"realRecall":true,"realFalsePositive":true,"cleanZero":true,"manualRate":true,"adjudication":true}
+PASS  指标局限已声明  —  4 条
+
+13 通过 / 0 未通过
+PASS
+--- 6/7 P4 门禁（数据集 + 耗时分档）：PASS
+
+=== 7/7 P5 门禁（文档 + 映射表 + 自检） ===
+PASS  文档 01-SRS-需求规格说明书.md  —  63 行
+PASS  文档 02-设计文档.md  —  145 行
+PASS  文档 03-测试计划与用例卡.md  —  135 行
+PASS  文档 04-测试记录与证据.md  —  234 行
+PASS  文档 05-映射表.md  —  37 行
+PASS  文档 06-复盘报告.md  —  86 行
+PASS  映射表 19 行  —  R-A11Y-01~19 齐全
+PASS  映射表引用的文件都存在  —  逐个 stat 过
+PASS  自检 0 高危 0 中危  —  违规 0（高 0 / 中 0）/ 提示 0 / 待人工 0
+PASS  人工裁定可用  —  应用 2 条（违规 1 / 通过 1），三区 1/0/1
+PASS  证据文件齐  —  baseline.txt final.txt metrics.json self-audit.json
+PASS  界面截图 ≥9 张  —  10 张
+PASS  CLI 六种用法齐全  —  --json --snapshot --baseline --out --patch --decisions
+
+13 通过 / 0 未通过
+PASS
+--- 7/7 P5 门禁（文档 + 映射表 + 自检）：PASS
+
+=== 收尾自检：用工具审自己的界面（R-A11Y-19）===
+自检：违规 0（高 0 / 中 0 / 低 0）· 提示 0 · 待人工 0
+--- 自检：PASS
+
+全部通过。

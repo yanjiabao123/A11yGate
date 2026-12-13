@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>指南页 · 语义混乱示例</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #1a1a1a;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  a { color: #1f3b57; }
+  .site-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 32px; background: #1f3b57; }
+  .site-header .brand { color: #ffffff; font-size: 20px; font-weight: 700; }
+  .site-nav a { color: #ffffff; text-decoration: none; margin-left: 24px; }
+  main { padding: 32px; }
+  h1 { margin: 0 0 8px; font-size: 28px; }
+  h4 { margin: 24px 0 8px; font-size: 17px; }
+  h2 { margin: 28px 0 12px; font-size: 20px; }
+  .entry-list { margin: 16px 0 0; padding: 0; list-style: none; }
+  .entry-list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #e3e8ef; }
+  .more-link { display: inline-flex; }
+  footer { margin-top: 40px; padding: 20px 32px; background: #eef2f7; color: #3d4852; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">示例站 · 指南</span>
+  <nav class="site-nav" aria-label="主导航">
+    <a href="#start">入门</a>
+    <a href="#list">清单</a>
+  </nav>
+</header>
+
+<main>
+  <h1 id="start">上手指南</h1>
+  <p>这一页把标题跳级、图片链接与装饰图三件事放在一起，每个埋点单独可指。</p>
+
+  <h4>第一步：准备环境</h4>
+  <p>先确认本机 Node 与浏览器可用，再按顺序执行下面的清单。</p>
+
+  <h2 id="list">清单</h2>
+  <ul class="entry-list">
+    <li>
+      <span>装依赖</span>
+      <a class="more-link" href="#install"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='%231f3b57'/%3E%3C/svg%3E" width="16" height="16" alt="更多"></a>
+    </li>
+    <li>
+      <span>跑一次审计</span>
+      <a href="#audit">打开审计说明</a>
+    </li>
+    <li>
+      <span>导出报告</span>
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Ccircle cx='7' cy='7' r='7' fill='%23c9d6e4'/%3E%3C/svg%3E" width="14" height="14" alt="">
+    </li>
+  </ul>
+
+  <h2>说明</h2>
+  <p>第一条清单的链接只放了一张图，可及名称只有「更多」；第三条那个圆点标了空 alt，属于缺替代文本的提示，不是违规。</p>
+</main>
+
+<footer>
+  <p>指南页示例，图片为内联 SVG，不产生外部请求。</p>
+</footer>
+</body>
+</html>

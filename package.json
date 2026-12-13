@@ -1,0 +1,15 @@
+{
+  "name": "a11ygate",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A11yGate：离线可跑的本地网页可访问性验收台（WCAG 2.1 AA 十条子集）",
+  "scripts": {
+    "test": "node --test",
+    "audit": "node src/cli.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "playwright": "1.65.0"
+  }
+}

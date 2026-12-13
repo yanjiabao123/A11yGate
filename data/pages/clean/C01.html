@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>合规页 01 · 标准文章页</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #1a1a1a;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  a { color: #1f3b57; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 8px; top: 8px; padding: 6px 10px; background: #fff; border: 2px solid #1f3b57; }
+  .site-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 32px; background: #1f3b57; }
+  .site-header .brand { color: #ffffff; font-size: 20px; font-weight: 700; }
+  .site-nav a { color: #ffffff; text-decoration: none; margin-left: 24px; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px; }
+  h1 { margin: 0 0 8px; font-size: 28px; }
+  h2 { margin: 28px 0 10px; font-size: 20px; }
+  h3 { margin: 20px 0 8px; font-size: 17px; }
+  p { margin: 0 0 12px; color: #333333; }
+  .lead { color: #1a1a1a; }
+  .figure { margin: 20px 0; }
+  .figure img { max-width: 100%; border: 1px solid #d5dbe1; }
+  .figure figcaption { color: #4a525a; font-size: 14px; }
+  .rule { display: flex; align-items: center; gap: 6px; color: #4a525a; font-size: 14px; }
+  footer { margin-top: 40px; padding: 20px 32px; background: #eef2f7; color: #3d4852; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主内容</a>
+<header class="site-header">
+  <span class="brand">示例站 · 文档</span>
+  <nav class="site-nav" aria-label="主导航">
+    <a href="#intro">导言</a>
+    <a href="#detail">正文</a>
+    <a href="#appendix">附录</a>
+  </nav>
+</header>
+
+<main id="main">
+  <h1>可访问性审计的写法</h1>
+  <p class="lead">这一页是合规页：十条准则逐条满足，工具跑完应当是 0 违规、0 提示、0 待人工。</p>
+
+  <h2 id="intro">导言</h2>
+  <p>判定要能算出来，口径要能查到原文，这两件事决定了报告有没有人信。</p>
+
+  <h3>三条硬要求</h3>
+  <p>结构语义清楚、颜色对比足够、键盘能走到每个可操作元素。</p>
+
+  <h2 id="detail">正文</h2>
+  <p>下面这张图带说明文字，属于正文流内的非装饰图，因此必须给出替代文本。</p>
+
+  <figure class="figure">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='240'%3E%3Crect width='720' height='240' fill='%23dbe4ef'/%3E%3C/svg%3E" width="720" height="240" alt="审计结果界面：左侧页面列表，中间页面画布，右侧三区清单">
+    <figcaption>图 1　三栏界面示意：左侧数据集，中间画布与描边，右侧三区清单。</figcaption>
+  </figure>
+
+  <p class="rule">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect width='12' height='12' fill='%23949aa1'/%3E%3C/svg%3E" width="12" height="12" alt="" role="presentation">
+    <span>分隔用的装饰图，标了 presentation，不进判定。</span>
+  </p>
+
+  <p>更细的口径见<a href="#appendix">附录</a>，或直接看<a href="#detail">正文</a>里的示例。</p>
+
+  <h2 id="appendix">附录</h2>
+  <p>合规页的价值是误报基线：它要是报出一条，先怀疑规则，再怀疑页面。</p>
+</main>
+
+<footer>
+  <p>合规页示例，图片为内联 SVG，不产生外部请求。</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>A11yGate · 可访问性验收台</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="brand">
+    <h1>A11yGate</h1>
+    <span class="sub">AI 生成页面的可访问性验收台 · WCAG 2.1 AA 十条 · 三区结果 · 补丁裁决</span>
+  </div>
+  <div class="header-actions">
+    <label class="btn ghost" for="file-input">选文件</label>
+    <input id="file-input" type="file" accept=".html,text/html" hidden>
+    <button id="btn-export" class="btn ghost" type="button" disabled>导出报告</button>
+    <button id="btn-baseline" class="btn ghost" type="button" disabled>设为基线</button>
+  </div>
+</header>
+
+<main class="app-grid">
+  <!-- 左栏：目标与数据集 -->
+  <aside class="pane pane-left">
+    <form id="target-form" class="target-form">
+      <label for="target-input">页面路径（本地 .html 或 127.0.0.1 地址）</label>
+      <div class="row">
+        <input id="target-input" type="text" placeholder="data/pages/fault/P04.html" autocomplete="off" spellcheck="false">
+        <button class="btn primary" type="submit">审计</button>
+      </div>
+    </form>
+
+    <div class="pane-title">
+      <span>数据集</span>
+      <span id="dataset-hint" class="muted">加载中…</span>
+    </div>
+    <div id="page-list" class="page-list"></div>
+
+    <div class="pane-title"><span>补丁裁决</span><span class="muted">R-A11Y-17</span></div>
+    <div class="row">
+      <select id="patch-select" class="select" aria-label="选择要裁决的补丁"></select>
+      <button id="btn-patch" class="btn" type="button" disabled>裁决</button>
+    </div>
+    <p class="hint">补丁只在渲染出来的副本上应用，被测文件一个字节都不动。</p>
+  </aside>
+
+  <!-- 中栏：画布 -->
+  <section class="pane pane-canvas">
+    <div class="canvas-toolbar">
+      <span id="canvas-title" class="canvas-title">未选择页面</span>
+      <span class="toolbar-right">
+        <span id="canvas-meta" class="muted"></span>
+        <span class="zoom" role="group" aria-label="缩放">
+          <button class="btn tiny active" data-zoom="1" type="button">100%</button>
+          <button class="btn tiny" data-zoom="0.75" type="button">75%</button>
+          <button class="btn tiny" data-zoom="0.5" type="button">50%</button>
+        </span>
+      </span>
+    </div>
+    <div id="canvas-scroll" class="canvas-scroll">
+      <!-- 四类状态 -->
+      <div id="state-empty" class="state">
+        <h2>还没有页面</h2>
+        <p>选一个 .html，或填 127.0.0.1 上的地址。工具只读页面，不联网。</p>
+        <div class="state-actions">
+          <button class="btn primary" type="button" id="state-empty-pick">选文件</button>
+          <button class="btn" type="button" data-quick="data/pages/fault/P04.html">用示例页试一次</button>
+        </div>
+      </div>
+
+      <div id="state-loading" class="state" hidden>
+        <h2>正在启动浏览器（约 3 s）</h2>
+        <div class="progress"><div class="progress-bar"></div></div>
+        <p class="muted">首次审计要拉起 Chromium；之后同类页面约 0.2 s。</p>
+      </div>
+
+      <div id="state-error" class="state state-error" hidden>
+        <h2 id="error-title">这一页没审成</h2>
+        <p id="error-message"></p>
+        <p class="muted" id="error-code"></p>
+        <div class="state-actions"><button class="btn" type="button" id="error-retry">重试</button></div>
+      </div>
+
+      <div id="state-clean" class="state state-ok" hidden>
+        <h2>这一页十条都过了</h2>
+        <p>0 违规、0 提示、0 待人工。可以导出一份报告留档。</p>
+        <div class="state-actions"><button class="btn primary" type="button" id="state-clean-export">导出报告</button></div>
+      </div>
+
+      <!-- 渲染区：iframe 撑到整页高度，滚动交给外层容器，描边层才能跟着走 -->
+      <div id="stage" class="stage" hidden>
+        <div id="stage-inner" class="stage-inner">
+          <iframe id="page-frame" title="被测页面" sandbox="allow-same-origin" scrolling="no"></iframe>
+        </div>
+        <!-- 描边层放在缩放容器之外：坐标自己乘 zoom，边框仍是 2 px，不会跟着缩放变细 -->
+        <div id="overlay" class="overlay"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 右栏：三区清单与详情 -->
+  <aside class="pane pane-right">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-zone="violation" type="button">违规 <b id="count-violation">0</b></button>
+      <button class="tab" data-zone="hint" type="button">提示 <b id="count-hint">0</b></button>
+      <button class="tab" data-zone="manual" type="button">待人工 <b id="count-manual">0</b></button>
+    </div>
+    <div id="zone-summary" class="zone-summary muted">未审计</div>
+    <ul id="hit-list" class="hit-list"></ul>
+    <div id="detail" class="detail">
+      <p class="muted">点一条命中，页面会滚到元素并描 2 px 边，这里给出实测值、期望值与修复建议。</p>
+    </div>
+    <div id="verdict" class="verdict" hidden></div>
+  </aside>
+</main>
+
+<script src="app.js" type="module"></script>
+</body>
+</html>

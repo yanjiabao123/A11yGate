@@ -1,0 +1,39 @@
+page,rule_id,element_desc,expected_zone,expected_severity,note
+R01,1.1.1,第一张课程卡片顶部的封面图,violation,high,img 在正文流内而且完全没有 alt
+R01,1.1.1,页脚里那张 120×32 的小横幅图,violation,high,同样没有替代文本 也没被标成装饰图
+R01,1.4.3,三张课程卡片底部「更新于…」那行浅灰小字,violation,high,#777777 对白底只有 4.48:1 正常字号差一点也够不上 4.5
+R01,1.4.3,实验预约区块里那条自称「颜色更浅」的补充说明,violation,high,同一个 #777777 对白底 4.48:1 不达 4.5
+R01,1.4.11,页头右上角搜索框的浅灰边框,violation,high,#b8c2cc 边框对白底约 1.8:1 远低于非文本的 3.0
+R01,3.3.2,页头右上角的搜索框,violation,high,只有 placeholder 充当名字 没有 label 也没有 aria-label
+R01,4.1.2,第一张卡片工具栏里的加号图标按钮,violation,high,div 有 role=button 和 tabindex 但内部 svg 被 aria-hidden 又无 aria-label 名称为空
+R01,4.1.2,实验预约区块工具栏里的方块图标按钮,violation,high,aria-pressed 写成 yes 属非法取值 同时它也没有任何可及名称
+R01,1.3.1,实验预约区块下的「预约规则」小标题,violation,mid,从 h2 直接跳到 h4 连降两级
+R01,2.4.4,实验预约说明下面文字只有「这里」的链接,violation,low,链接名只有「这里」且无 aria-label 说明目的
+R01,-,页头导航那一排压在深蓝底上的白色链接,pass,,白字对 #12304a 约 13.6:1
+R01,-,工具栏图标按钮的灰色边框,pass,,#767676 边框对白底 4.54:1 过非文本 3.0 阈值
+R01,-,第二张课程卡片里带替代文本的封面图,pass,,有 alt 描述 不属于非文本缺失
+R02,1.1.1,正文第一段下面那张 640×300 的配图,violation,high,img 在正文流内且无 alt
+R02,1.1.1,侧栏「相关报道」下面那张 240×90 的小图,violation,high,img 无 alt
+R02,1.4.3,正文里那段自称「偏浅」的补充说明,violation,high,#8a8a8a 对白底约 3.45:1 正常字号不达 4.5
+R02,1.4.3,侧栏「相关报道」下面那段浅色说明,violation,high,#8a8a8a 对 #f5f7fa 只有约 3.2:1
+R02,1.4.3,页首横幅里的白色大标题和那行说明文字,manual,,白字压在深蓝到浅蓝的渐变上 底色取色不可判定
+R02,4.1.2,侧栏「相关报道」里的圆形图标按钮,violation,high,div 有 role=button 但里面 svg 被 aria-hidden 又无 aria-label 名称为空
+R02,1.3.1,正文第一个小标题「报名通道今天开放」,violation,mid,h1 之后直接跳到 h3 连降两级
+R02,2.4.1,整页顶部区域,hint,,有 nav 但通篇没有 main 元素 页首也没有跳到主内容的链接
+R02,2.4.4,「现场安排」和「同期活动」底下那两处「更多」链接,violation,low,链接名只有「更多」无法判断目的
+R02,2.4.4,侧栏「相关报道」列表里的两个「详情」链接,violation,low,链接名只有「详情」无法判断目的
+R02,-,页头品牌字与四个频道链接,pass,,#12304a 对白底约 13.6:1
+R02,-,记者署名和评论时间那一行灰色小字,pass,,#5a6169 对白底约 6.3:1
+R02,-,侧栏图标按钮里的圆点图标,pass,,#12304a 图标对浅灰底约 12.6:1
+R03,1.1.1,「重修申请」下面那张 300×80 的灰图,violation,high,img 在正文流内且无 alt
+R03,1.4.11,表单里学号 学年 学期 三个输入框和学年下拉框的浅灰边框,violation,high,#cccccc 边框对白底约 1.6:1 对浅灰底约 1.5:1 达不到 3.0
+R03,3.3.2,表单里那个没有任何标签的文本输入框,violation,high,token 那一栏没有 label 没有 aria-label 也没有 placeholder 可及名称为空
+R03,4.1.2,表单底部「展开筛选」按钮,violation,high,aria-expanded 写成 yes 属非法取值
+R03,4.1.2,「重修申请」下面工具栏里的方形图标按钮,violation,high,div role=button 里 svg 被 aria-hidden 又无 aria-label 名称为空
+R03,1.3.1,左侧栏顶部的「我的教务」标题,hint,,它排在页面主标题 h1 之前 首个标题不是 h1
+R03,2.1.1,使用帮助里「查看常见问题」链接,hint,,tabindex 写成 2 大于 0 会打乱键盘顺序
+R03,3.3.1,学期输入框（填着「春季」那个）,violation,mid,错了只在边框上加红色 class 没有文字说明 没有图标 也没有 aria-describedby
+R03,2.4.4,重修申请下面文字只有「点击这里」的链接,violation,low,链接名是「点击这里」未说明目的
+R03,-,学号输入框和它前面的「学号」标签,pass,,label 用 for 和 id 真正关联 可及名称完整
+R03,-,页面底部页脚文字,pass,,#3d4852 对 #eef2f7 约 8.3:1
+R03,-,成绩表格的表头与数据行,pass,,#1a1a1a 对白底或 #f5f7fa 对比度充裕

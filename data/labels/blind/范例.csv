@@ -1,0 +1,4 @@
+page,rule_id,element_desc,expected_zone,expected_severity,note
+R01,1.4.3,卡片右下角的灰色日期,违规,high,#777777 压白底不足 4.5
+R01,-,页头导航的三个链接,pass,,名称清楚、颜色对比足够
+W03,1.4.3,页面底部 Last revised 那一行,manual,,文字压在半透明底上，取不到实色

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>课程目录 · 长导航示例</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #1a1a1a;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  a { color: #1f3b57; }
+  .topbar { background: #1f3b57; padding: 12px 24px; }
+  .topbar h2 { margin: 0 0 8px; color: #ffffff; font-size: 18px; }
+  .topnav { display: flex; flex-wrap: wrap; gap: 14px; }
+  .topnav a { color: #ffffff; text-decoration: none; font-size: 14px; }
+  main { padding: 24px; }
+  h1 { margin: 0 0 12px; font-size: 30px; }
+  .layout { display: flex; gap: 24px; align-items: flex-start; }
+  .content { flex: 1; }
+  .side { width: 220px; background: #f5f7fa; padding: 16px; }
+  .side a { display: block; margin-bottom: 8px; }
+  h3 { margin: 20px 0 8px; font-size: 18px; }
+  h2 { margin: 20px 0 8px; font-size: 22px; }
+  h4 { margin: 12px 0 6px; font-size: 16px; }
+  footer { margin-top: 32px; padding: 20px 24px; background: #eef2f7; color: #3d4852; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <h2>示例站 · 课程目录</h2>
+  <nav class="topnav" aria-label="章节导航">
+    <a href="#c01">第 1 章 导论</a>
+    <a href="#c02">第 2 章 需求</a>
+    <a href="#c03">第 3 章 设计</a>
+    <a href="#c04">第 4 章 实现</a>
+    <a href="#c05">第 5 章 测试</a>
+    <a href="#c06">第 6 章 发布</a>
+    <a href="#c07">第 7 章 复盘</a>
+    <a href="#c08">第 8 章 度量</a>
+    <a href="#c09">第 9 章 分层测试</a>
+    <a href="#c10">第 10 章 运行调度</a>
+    <a href="#c11">第 11 章 沙箱</a>
+    <a href="#c12">第 12 章 超时</a>
+    <a href="#c13">第 13 章 隔离</a>
+    <a href="#c14">第 14 章 证据</a>
+    <a href="#c15">第 15 章 评审</a>
+    <a href="#c16">第 16 章 答辩</a>
+    <a href="#c17">第 17 章 附录 A</a>
+    <a href="#c18">第 18 章 附录 B</a>
+    <a href="#c19">第 19 章 附录 C</a>
+    <a href="#c20">第 20 章 附录 D</a>
+    <a href="#c21">第 21 章 附录 E</a>
+    <a href="#c22">第 22 章 附录 F</a>
+    <a href="#c23">第 23 章 附录 G</a>
+    <a href="#c24">第 24 章 附录 H</a>
+  </nav>
+</header>
+
+<main id="c01">
+  <h1>课程目录与阅读顺序</h1>
+  <div class="layout">
+    <div class="content">
+      <p>本页把二十四章按交付顺序排开，每章前面是目标，后面是自检项。阅读时按编号走，不要跳读。</p>
+      <h3>第一章要点</h3>
+      <p>导论部分只讲三件事：项目边界、判定口径、证据形态。三件事定不下来，后面写多少代码都要返工。</p>
+      <p>需求一章给出十九条编号，其中十条对应 WCAG 准则，其余九条是接入、快照、配置、分级、呈现、导出、裁决、裁定与自检。</p>
+      <h2>第二阶段：实现与验证</h2>
+      <h4>实现顺序</h4>
+      <p>先做采集与快照，再做规则，最后做呈现。顺序反了会出现"界面等数据"的空转。</p>
+      <p>验证分两层：规则自证层看召回与误报，泛化层看真实页面上的表现，两层不能用一个数合并。</p>
+    </div>
+    <aside class="side">
+      <p>相关入口</p>
+      <a href="#c05">查看测试清单</a>
+      <a href="#c06">更多</a>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <p>课程组 · 页面示例。需要更多章节说明请到公告栏。</p>
+  <a href="#c07">更多</a>
+</footer>
+</body>
+</html>

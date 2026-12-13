@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>校园新闻 · 仿真实页 02</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #1a1a1a;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  a { color: #1f3b57; }
+  .site-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 30px; background: #ffffff; border-bottom: 1px solid #e3e8ef; }
+  .site-header .brand { font-size: 20px; font-weight: 700; color: #12304a; }
+  .site-nav a { margin-left: 20px; color: #12304a; text-decoration: none; font-size: 14px; }
+  .banner {
+    padding: 30px;
+    color: #ffffff;
+    background: linear-gradient(100deg, #12304a, #3f6d8f);
+  }
+  .banner h1 { margin: 0 0 6px; font-size: 26px; }
+  .banner p { margin: 0; font-size: 15px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; padding: 24px 30px; }
+  article h2 { margin: 18px 0 8px; font-size: 20px; }
+  article h3 { margin: 16px 0 6px; font-size: 17px; }
+  article p { margin: 0 0 12px; color: #333333; }
+  .byline { color: #5a6169; font-size: 14px; }
+  .pull { color: #8a8a8a; font-size: 14px; }
+  figure { margin: 16px 0; }
+  figure img { max-width: 100%; border: 1px solid #dfe5ea; }
+  aside { font-size: 14px; }
+  aside h2 { font-size: 16px; margin: 0 0 8px; }
+  .sidebox { padding: 14px; background: #f5f7fa; border: 1px solid #dfe5ea; margin-bottom: 16px; }
+  .sidebox ul { margin: 0; padding-left: 18px; }
+  .sidebox li { margin-bottom: 6px; }
+  .comments { margin-top: 20px; }
+  .comment { padding: 10px 0; border-top: 1px solid #e3e8ef; }
+  .comment .who { font-weight: 700; }
+  .comment .when { color: #5a6169; font-size: 13px; }
+  footer { margin-top: 24px; padding: 18px 30px; background: #eef2f7; color: #3d4852; font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">示例大学 · 校园新闻</span>
+  <nav class="site-nav" aria-label="频道">
+    <a href="#top">首页</a>
+    <a href="#campus">校园</a>
+    <a href="#research">科研</a>
+    <a href="#media">媒体</a>
+  </nav>
+</header>
+
+<div class="banner" id="top">
+  <h1>实验室开放日报名启动</h1>
+  <p>横幅文字压在渐变底色上，取色不可判定，交给人工。</p>
+</div>
+
+<div class="layout">
+  <article>
+    <h3>报名通道今天开放</h3>
+    <p class="byline">记者 王五　2026-03-02</p>
+    <p>开放日安排在本月第三个周六，全天分四场，每场限四十人。</p>
+    <p class="pull">这段说明文字偏浅，用来标出正文里的补充信息。</p>
+
+    <figure>
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='300'%3E%3Crect width='640' height='300' fill='%23dbe4ef'/%3E%3C/svg%3E" width="640" height="300">
+    </figure>
+
+    <h2 id="campus">现场安排</h2>
+    <p>一楼做展板，二楼做演示，三楼是答疑区。志愿者在每层楼梯口引导。</p>
+    <p>需要无障碍通道的参观者请提前一天联系会务组，我们会安排电梯与陪同。</p>
+    <p><a href="#campus">更多</a></p>
+
+    <h2 id="research">同期活动</h2>
+    <p>科研处同一天开放三个实验室，需要单独预约。</p>
+    <p><a href="#research">更多</a></p>
+
+    <section class="comments" id="media">
+      <h2>读者评论</h2>
+      <div class="comment">
+        <p class="who">李同学</p>
+        <p class="when">2026-03-02 10:21</p>
+        <p>去年去过，二楼演示最值得看，建议早场。</p>
+      </div>
+      <div class="comment">
+        <p class="who">赵老师</p>
+        <p class="when">2026-03-02 11:05</p>
+        <p>带学生团体来的话提前报人数，方便安排讲解。</p>
+      </div>
+    </section>
+  </article>
+
+  <aside>
+    <section class="sidebox">
+      <h2>热门阅读</h2>
+      <ul>
+        <li><a href="#campus">校园开放日十年回顾</a></li>
+        <li><a href="#research">实验室安全培训安排</a></li>
+        <li><a href="#media">媒体眼中的开放日</a></li>
+      </ul>
+    </section>
+    <section class="sidebox">
+      <h2>服务入口</h2>
+      <ul>
+        <li><a href="#top">回到页首</a></li>
+        <li><a href="#campus">交通指引</a></li>
+      </ul>
+    </section>
+
+    <section class="sidebox">
+      <h2>相关报道</h2>
+      <ul>
+        <li><a href="#campus">详情</a></li>
+        <li><a href="#research">详情</a></li>
+      </ul>
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='90'%3E%3Crect width='240' height='90' fill='%23e3e8ef'/%3E%3C/svg%3E" width="240" height="90">
+      <p class="pull">侧栏这一段说明文字颜色也很浅，作为次要信息的补充。</p>
+      <div role="button" tabindex="0"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#12304a"></circle></svg></div>
+    </section>
+  </aside>
+</div>
+
+<footer>
+  <p>校园新闻 · 仿真实页示例，图片为内联 SVG，不产生外部请求。</p>
+</footer>
+</body>
+</html>

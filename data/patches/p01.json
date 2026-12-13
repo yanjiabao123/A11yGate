@@ -1,0 +1,15 @@
+{
+  "id": "p01",
+  "page": "P04",
+  "kind": "accept",
+  "note": "只把第一条灰字 #777777 调到达标色，其余三条不动。期望：接受，1.4.3 少 1 条。",
+  "ops": [
+    {
+      "locator": "body>main:nth-child(2)>div:nth-child(5)>article:nth-child(1)>p:nth-child(3)｜这条说明是补充信息，颜色",
+      "path": "body>main:nth-child(2)>div:nth-child(5)>article:nth-child(1)>p:nth-child(3)",
+      "property": "color",
+      "from": "#777777",
+      "to": "#767676"
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+﻿TAP version 13
+# Subtest: 路径不存在 → PAGE_LOAD_FAILED
+ok 1 - 路径不存在 → PAGE_LOAD_FAILED
+  ---
+  duration_ms: 0.9575
+  type: 'test'
+  ...
+# Subtest: 0 字节 → PAGE_EMPTY
+ok 2 - 0 字节 → PAGE_EMPTY
+  ---
+  duration_ms: 1.0132
+  type: 'test'
+  ...
+# Subtest: 非 UTF-8 → PAGE_ENCODING
+ok 3 - 非 UTF-8 → PAGE_ENCODING
+  ---
+  duration_ms: 0.6651
+  type: 'test'
+  ...
+# Subtest: 超过体积上限 → 记 sizeLimitExceeded，不静默放过
+ok 4 - 超过体积上限 → 记 sizeLimitExceeded，不静默放过
+  ---
+  duration_ms: 4.6715
+  type: 'test'
+  ...
+# Subtest: 非回环地址直接拒，不进浏览器
+ok 5 - 非回环地址直接拒，不进浏览器
+  ---
+  duration_ms: 0.3397
+  type: 'test'
+  ...
+# Subtest: 正常一页：只读复算相等，快照哈希落进 meta
+ok 6 - 正常一页：只读复算相等，快照哈希落进 meta
+  ---
+  duration_ms: 3.059
+  type: 'test'
+  ...
+# Subtest: 边界 4.48：\#777777 16px 正常文本判违规，四字段齐全
+ok 7 - 边界 4.48：\#777777 16px 正常文本判违规，四字段齐全
+  ---
+  duration_ms: 2.6569
+  type: 'test'
+  ...
+# Subtest: 边界 4.54：\#767676 不判违规，原始比值 4.54
+ok 8 - 边界 4.54：\#767676 不判违规，原始比值 4.54
+  ---
+  duration_ms: 0.5635
+  type: 'test'
+  ...
+# Subtest: 边界 3.03：\#949494 24px 大字过线，不判违规
+ok 9 - 边界 3.03：\#949494 24px 大字过线，不判违规
+  ---
+  duration_ms: 0.4599
+  type: 'test'
+  ...
+# Subtest: 边界 2.85：\#999999 24px 大字判违规，期望值走大字档 3.0
+ok 10 - 边界 2.85：\#999999 24px 大字判违规，期望值走大字档 3.0
+  ---
+  duration_ms: 0.4052
+  type: 'test'
+  ...
+# Subtest: 大字与字重分支：同一颜色 18.66px 时，700 走大字档不报、400 走正常档报
+ok 11 - 大字与字重分支：同一颜色 18.66px 时，700 走大字档不报、400 走正常档报
+  ---
+  duration_ms: 0.346
+  type: 'test'
+  ...
+# Subtest: 同一颜色分落两档：\#8a8a8a 16px 报违规，24px 不报
+ok 12 - 同一颜色分落两档：\#8a8a8a 16px 报违规，24px 不报
+  ---
+  duration_ms: 0.2163
+  type: 'test'
+  ...
+# Subtest: 建议色：\#777777 下调到 \#767676，代回比值 4.54 且严格达标
+ok 13 - 建议色：\#777777 下调到 \#767676，代回比值 4.54 且严格达标
+  ---
+  duration_ms: 0.2705
+  type: 'test'
+  ...
+# Subtest: 待人工：背景是渐变时落 manual，四个字段仍齐且不计违规
+ok 14 - 待人工：背景是渐变时落 manual，四个字段仍齐且不计违规
+  ---
+  duration_ms: 0.2413
+  type: 'test'
+  ...
+# Subtest: 配置化：只改 rules.json 的 normalTextRatio，同一颜色不再违规
+ok 15 - 配置化：只改 rules.json 的 normalTextRatio，同一颜色不再违规
+  ---
+  duration_ms: 0.3163
+  type: 'test'
+  ...
+# Subtest: 十条规则都注册且都能跑
+ok 16 - 十条规则都注册且都能跑
+  ---
+  duration_ms: 7.2282
+  type: 'test'
+  ...
+# Subtest: 每条命中四字段齐全，且带 path
+ok 17 - 每条命中四字段齐全，且带 path
+  ---
+  duration_ms: 1.172
+  type: 'test'
+  ...
+# Subtest: 区只有三种，违规必须有档次，提示与待人工不带档次
+ok 18 - 区只有三种，违规必须有档次，提示与待人工不带档次
+  ---
+  duration_ms: 1.0694
+  type: 'test'
+  ...
+# Subtest: 十条准则各自都能被这份快照踩到
+ok 19 - 十条准则各自都能被这份快照踩到
+  ---
+  duration_ms: 2.2316
+  type: 'test'
+  ...
+# Subtest: 去重后仍满足三区计数自洽
+ok 20 - 去重后仍满足三区计数自洽
+  ---
+  duration_ms: 1.4367
+  type: 'test'
+  ...
+# Subtest: 定位符幂等：同一快照跑两次集合完全相等
+ok 21 - 定位符幂等：同一快照跑两次集合完全相等
+  ---
+  duration_ms: 0.467
+  type: 'test'
+  ...
+# Subtest: 补丁：改样式与改属性都算合法操作
+ok 22 - 补丁：改样式与改属性都算合法操作
+  ---
+  duration_ms: 0.8151
+  type: 'test'
+  ...
+# Subtest: 补丁：结构性操作直接拒，理由记 STRUCTURE_CHANGED 的来源
+ok 23 - 补丁：结构性操作直接拒，理由记 STRUCTURE_CHANGED 的来源
+  ---
+  duration_ms: 0.1112
+  type: 'test'
+  ...
+# Subtest: 补丁：不在白名单里的属性也按结构性拒，不当成样式硬套
+ok 24 - 补丁：不在白名单里的属性也按结构性拒，不当成样式硬套
+  ---
+  duration_ms: 0.0778
+  type: 'test'
+  ...
+# Subtest: 补丁：缺 path / locator 记错误，不下发浏览器
+ok 25 - 补丁：缺 path / locator 记错误，不下发浏览器
+  ---
+  duration_ms: 0.1453
+  type: 'test'
+  ...
+# Subtest: 裁定：改判违规进违规区，判通过从三区移除，计数重算
+ok 26 - 裁定：改判违规进违规区，判通过从三区移除，计数重算
+  ---
+  duration_ms: 0.3444
+  type: 'test'
+  ...
+# Subtest: 裁定：定位符对不上记过期，条目留在待人工不动数
+ok 27 - 裁定：定位符对不上记过期，条目留在待人工不动数
+  ---
+  duration_ms: 0.0994
+  type: 'test'
+  ...
+# Subtest: 裁定：文件坏了整体回退，一个数都不改
+ok 28 - 裁定：文件坏了整体回退，一个数都不改
+  ---
+  duration_ms: 0.0917
+  type: 'test'
+  ...
+# Subtest: 回归：修复 + 残留 = 基线，新增 + 残留 = 本次
+ok 29 - 回归：修复 + 残留 = 基线，新增 + 残留 = 本次
+  ---
+  duration_ms: 0.3387
+  type: 'test'
+  ...
+# Subtest: 导出：Markdown 四段齐全，数字与结果模型一致
+ok 30 - 导出：Markdown 四段齐全，数字与结果模型一致
+  ---
+  duration_ms: 0.6321
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 147.7953

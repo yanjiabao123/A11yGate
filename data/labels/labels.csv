@@ -1,0 +1,101 @@
+page,rule_id,expected_zone,expected_severity,note,annotator,arbitrated
+P01,1.1.1,violation,high,横幅图与卡片图各一张缺 alt（1/2）,闫嘉宝,Y
+P01,1.1.1,violation,high,横幅图与卡片图各一张缺 alt（2/2）,闫嘉宝,Y
+P01,1.4.3,violation,high,卡片说明 #777777 16px 实测 4.48,闫嘉宝,Y
+P01,4.1.2,violation,high,div[role=button] 无名称,闫嘉宝,Y
+P01,-,pass,-,页头导航链接与正文段落,闫嘉宝,Y
+P02,2.4.1,violation,mid,可聚焦超阈值且页首无跳过入口,闫嘉宝,Y
+P02,2.4.4,violation,low,"两处裸""更多""（1/2）",闫嘉宝,Y
+P02,2.4.4,violation,low,"两处裸""更多""（2/2）",闫嘉宝,Y
+P02,1.3.1,violation,mid,两处标题跳级（1/2）,闫嘉宝,Y
+P02,1.3.1,violation,mid,两处标题跳级（2/2）,闫嘉宝,Y
+P02,1.3.1,hint,-,首个标题不是 h1,闫嘉宝,Y
+P02,-,pass,-,页脚说明文字,闫嘉宝,Y
+P03,3.3.2,violation,high,手机号与邮箱 placeholder-only（1/2）,闫嘉宝,Y
+P03,3.3.2,violation,high,手机号与邮箱 placeholder-only（2/2）,闫嘉宝,Y
+P03,3.3.1,violation,mid,验证码红框无文字,闫嘉宝,Y
+P03,4.1.2,violation,high,"aria-expanded=""yes"" 取值非法",闫嘉宝,Y
+P03,-,pass,-,带 label 的姓名与密码输入框,闫嘉宝,Y
+P04,1.4.3,violation,high,四条灰字 #777/#808080/#8a8a8a/#999（1/4）,闫嘉宝,Y
+P04,1.4.3,violation,high,四条灰字 #777/#808080/#8a8a8a/#999（2/4）,闫嘉宝,Y
+P04,1.4.3,violation,high,四条灰字 #777/#808080/#8a8a8a/#999（3/4）,闫嘉宝,Y
+P04,1.4.3,violation,high,四条灰字 #777/#808080/#8a8a8a/#999（4/4）,闫嘉宝,Y
+P04,1.4.11,violation,high,筛选框边框 #cccccc 实测 1.61,闫嘉宝,Y
+P04,-,pass,-,正文 #333 与页头白字,闫嘉宝,Y
+P05,1.4.3,violation,high,#999 24px 2.85、#979797 18.66px 700（1/2）,闫嘉宝,Y
+P05,1.4.3,violation,high,#999 24px 2.85、#979797 18.66px 700（2/2）,闫嘉宝,Y
+P05,1.3.1,violation,mid,标题内容为空,闫嘉宝,Y
+P05,1.3.1,hint,-,首个标题是 h2,闫嘉宝,Y
+P05,-,pass,-,#949494 24px 恰好 3.03 过线（1/2）,闫嘉宝,Y
+P05,-,pass,-,#949494 24px 恰好 3.03 过线（2/2）,闫嘉宝,Y
+P06,1.4.11,violation,high,两个图标与底 2.2:1（1/2）,闫嘉宝,Y
+P06,1.4.11,violation,high,两个图标与底 2.2:1（2/2）,闫嘉宝,Y
+P06,2.1.1,violation,high,tabindex=-1 且无键盘处理,闫嘉宝,Y
+P06,-,pass,-,带 aria-label 的图标按钮,闫嘉宝,Y
+P07,1.4.3,manual,-,三张 hero 文字压背景图（1/3）,闫嘉宝,Y
+P07,1.4.3,manual,-,三张 hero 文字压背景图（2/3）,闫嘉宝,Y
+P07,1.4.3,manual,-,三张 hero 文字压背景图（3/3）,闫嘉宝,Y
+P07,-,pass,-,正文与页脚,闫嘉宝,Y
+P08,1.4.3,violation,high,实色块灰字实测 4.17,闫嘉宝,Y
+P08,1.4.3,manual,-,渐变横幅上两段文字（1/2）,闫嘉宝,Y
+P08,1.4.3,manual,-,渐变横幅上两段文字（2/2）,闫嘉宝,Y
+P08,-,pass,-,页头与页脚,闫嘉宝,Y
+P09,1.3.1,violation,mid,h1 直接到 h4,闫嘉宝,Y
+P09,2.4.4,violation,low,"图片链接可及名称只有""更多""",闫嘉宝,Y
+P09,1.1.1,hint,-,"装饰点 alt="""" 无 role",闫嘉宝,Y
+P09,-,pass,-,第三条清单的文字链接,闫嘉宝,Y
+P10,3.3.1,violation,mid,手机号与城市仅红框（1/2）,闫嘉宝,Y
+P10,3.3.1,violation,mid,手机号与城市仅红框（2/2）,闫嘉宝,Y
+P10,3.3.2,violation,high,验证码输入框无名称,闫嘉宝,Y
+P10,3.3.1,hint,-,邮箱有错误文字但未关联,闫嘉宝,Y
+P10,-,pass,-,带 label 的姓名与邮箱,闫嘉宝,Y
+P11,1.4.3,violation,high,五张卡同一灰字去重后 1 条,闫嘉宝,Y
+P11,1.1.1,violation,high,缩略图缺 alt,闫嘉宝,Y
+P11,-,pass,-,卡片正文,闫嘉宝,Y
+P12,-,pass,-,巨型页无埋点，只验体积与耗时,闫嘉宝,Y
+C01,-,pass,-,标准文章页，全页合规（1/3）,闫嘉宝,Y
+C01,-,pass,-,标准文章页，全页合规（2/3）,闫嘉宝,Y
+C01,-,pass,-,标准文章页，全页合规（3/3）,闫嘉宝,Y
+C02,-,pass,-,标准表单页，错误态有文字且已关联（1/3）,闫嘉宝,Y
+C02,-,pass,-,标准表单页，错误态有文字且已关联（2/3）,闫嘉宝,Y
+C02,-,pass,-,标准表单页，错误态有文字且已关联（3/3）,闫嘉宝,Y
+C03,-,pass,-,标准导航页，有 skip link 与 main（1/3）,闫嘉宝,Y
+C03,-,pass,-,标准导航页，有 skip link 与 main（2/3）,闫嘉宝,Y
+C03,-,pass,-,标准导航页，有 skip link 与 main（3/3）,闫嘉宝,Y
+R01,1.1.1,violation,high,卡片图与页脚徽标缺 alt（1/2）,闫嘉宝,Y
+R01,1.1.1,violation,high,卡片图与页脚徽标缺 alt（2/2）,闫嘉宝,Y
+R01,1.3.1,violation,mid,h2 直接到 h4,闫嘉宝,Y
+R01,1.4.3,violation,high,卡片元信息 #777777,闫嘉宝,Y
+R01,2.4.4,violation,low,"裸""这里""",闫嘉宝,Y
+R01,3.3.2,violation,high,搜索框只有 placeholder,闫嘉宝,Y
+R01,4.1.2,violation,high,两个图标按钮无名称 / aria-pressed 非法（1/2）,闫嘉宝,Y
+R01,4.1.2,violation,high,两个图标按钮无名称 / aria-pressed 非法（2/2）,闫嘉宝,Y
+R01,-,pass,-,表格与正文文字（1/2）,闫嘉宝,Y
+R01,-,pass,-,表格与正文文字（2/2）,闫嘉宝,Y
+R02,1.1.1,violation,high,正文配图与侧栏配图缺 alt（1/2）,闫嘉宝,Y
+R02,1.1.1,violation,high,正文配图与侧栏配图缺 alt（2/2）,闫嘉宝,Y
+R02,1.3.1,violation,mid,正文首题是 h3,闫嘉宝,Y
+R02,1.4.3,violation,high,正文引文与侧栏说明偏浅（1/2）,闫嘉宝,Y
+R02,1.4.3,violation,high,正文引文与侧栏说明偏浅（2/2）,闫嘉宝,Y
+R02,2.4.4,violation,low,"两处""更多""、两处""详情""（1/4）",闫嘉宝,Y
+R02,2.4.4,violation,low,"两处""更多""、两处""详情""（2/4）",闫嘉宝,Y
+R02,2.4.4,violation,low,"两处""更多""、两处""详情""（3/4）",闫嘉宝,Y
+R02,2.4.4,violation,low,"两处""更多""、两处""详情""（4/4）",闫嘉宝,Y
+R02,4.1.2,violation,high,侧栏图标按钮无名称,闫嘉宝,Y
+R02,2.4.1,hint,-,有 nav 无 main landmark,闫嘉宝,Y
+R02,1.4.3,manual,-,渐变横幅上两段文字（1/2）,闫嘉宝,Y
+R02,1.4.3,manual,-,渐变横幅上两段文字（2/2）,闫嘉宝,Y
+R02,-,pass,-,评论与页脚（1/2）,闫嘉宝,Y
+R02,-,pass,-,评论与页脚（2/2）,闫嘉宝,Y
+R03,1.1.1,violation,high,重修说明配图缺 alt,闫嘉宝,Y
+R03,1.4.11,violation,high,学号与学年控件边框 #cccccc（1/2）,闫嘉宝,Y
+R03,1.4.11,violation,high,学号与学年控件边框 #cccccc（2/2）,闫嘉宝,Y
+R03,2.4.4,violation,low,"裸""点击这里""",闫嘉宝,Y
+R03,3.3.1,violation,mid,token 输入框 aria-invalid 无文字,闫嘉宝,Y
+R03,3.3.2,violation,high,token 输入框无名称,闫嘉宝,Y
+R03,4.1.2,violation,high,"aria-expanded=""yes"" 与无名图标按钮（1/2）",闫嘉宝,Y
+R03,4.1.2,violation,high,"aria-expanded=""yes"" 与无名图标按钮（2/2）",闫嘉宝,Y
+R03,1.3.1,hint,-,DOM 首个标题是侧栏 h2,闫嘉宝,Y
+R03,2.1.1,hint,-,"tabindex=""2""",闫嘉宝,Y
+R03,-,pass,-,成绩表格与页脚（1/2）,闫嘉宝,Y
+R03,-,pass,-,成绩表格与页脚（2/2）,闫嘉宝,Y

@@ -1,0 +1,143 @@
+{
+  "generatedAt": "2026-12-06T13:32:18.450Z",
+  "note": "真实页抽查：三份线上页面的离线快照，只证明工具在没见过的真页面上跑得动、报得出东西；没有盲标，因此不进召回/误报分母，也不参与待人工率上限判定。",
+  "totals": {
+    "violation": 5,
+    "hint": 0,
+    "manual": 4,
+    "items": 9
+  },
+  "manualRate": 0.4444444444444444,
+  "pages": [
+    {
+      "id": "W01",
+      "ok": true,
+      "source": "http://info.cern.ch/hypertext/WWW/TheProject.html（1991 年第一个网站，纯 HTML 无 CSS）",
+      "title": "The World Wide Web project",
+      "bytes": 2431,
+      "elements": 54,
+      "auditMs": 459,
+      "counts": {
+        "violation": 1,
+        "hint": 0,
+        "manual": 0,
+        "total": 1,
+        "bySeverity": {
+          "high": 0,
+          "mid": 1,
+          "low": 0
+        }
+      },
+      "externalRequests": 0,
+      "fileUnchanged": true,
+      "findings": [
+        {
+          "ruleId": "2.4.1",
+          "severity": "mid",
+          "measured": "可聚焦 25 个",
+          "expected": "≤20 个，或页首给跳过入口",
+          "locator": "body｜The WorldWid"
+        }
+      ],
+      "hints": [],
+      "manual": []
+    },
+    {
+      "id": "W02",
+      "ok": true,
+      "source": "https://www.iana.org/（IANA 首页，同源样式表已内联）",
+      "title": "Internet Assigned Numbers Authority",
+      "bytes": 122937,
+      "elements": 120,
+      "auditMs": 49,
+      "counts": {
+        "violation": 1,
+        "hint": 0,
+        "manual": 0,
+        "total": 1,
+        "bySeverity": {
+          "high": 0,
+          "mid": 1,
+          "low": 0
+        }
+      },
+      "externalRequests": 0,
+      "fileUnchanged": true,
+      "findings": [
+        {
+          "ruleId": "2.4.1",
+          "severity": "mid",
+          "measured": "可聚焦 36 个",
+          "expected": "≤20 个，或页首给跳过入口",
+          "locator": "body｜"
+        }
+      ],
+      "hints": [],
+      "manual": []
+    },
+    {
+      "id": "W03",
+      "ok": true,
+      "source": "https://www.iana.org/help/example-domains（IANA 帮助页，同源样式表已内联）",
+      "title": "Example Domains",
+      "bytes": 122772,
+      "elements": 111,
+      "auditMs": 41,
+      "counts": {
+        "violation": 3,
+        "hint": 0,
+        "manual": 4,
+        "total": 7,
+        "bySeverity": {
+          "high": 2,
+          "mid": 1,
+          "low": 0
+        }
+      },
+      "externalRequests": 0,
+      "fileUnchanged": true,
+      "findings": [
+        {
+          "ruleId": "1.4.3",
+          "severity": "high",
+          "measured": "2.85",
+          "expected": "4.5",
+          "locator": "body>div:nth-child(2)>article:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(5)｜Last revised"
+        },
+        {
+          "ruleId": "1.4.3",
+          "severity": "high",
+          "measured": "2.85",
+          "expected": "4.5",
+          "locator": "body>div:nth-child(2)>article:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(5)>time:nth-child(1)｜2 months ago"
+        },
+        {
+          "ruleId": "2.4.1",
+          "severity": "mid",
+          "measured": "可聚焦 31 个",
+          "expected": "≤20 个，或页首给跳过入口",
+          "locator": "body>div:nth-child(2)>article:nth-child(1)>main:nth-child(1)｜"
+        }
+      ],
+      "hints": [],
+      "manual": [
+        {
+          "ruleId": "1.4.3",
+          "reason": "UNRESOLVED"
+        },
+        {
+          "ruleId": "1.4.3",
+          "reason": "UNRESOLVED"
+        },
+        {
+          "ruleId": "1.4.3",
+          "reason": "UNRESOLVED"
+        },
+        {
+          "ruleId": "1.4.3",
+          "reason": "UNRESOLVED"
+        }
+      ]
+    }
+  ]
+}

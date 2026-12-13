@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "note": "人工裁定样本（R-18 最小版）：只读，把待人工条目改判为违规或通过，不回写页面。三区模型不变。",
+  "decisions": [
+    {
+      "locator": "body>main:nth-child(2)>div:nth-child(4)>div:nth-child(1)>p:nth-child(1)｜实验课开放预约",
+      "verdict": "violation",
+      "severity": "high",
+      "note": "横幅底色实测 #2f4f6f，白色 18px 粗体压上去约 3.9:1，低于大字阈值下方，人工判违规。",
+      "by": "闫嘉宝"
+    },
+    {
+      "locator": "body>main:nth-child(2)>div:nth-child(4)>div:nth-child(2)>p:nth-child(1)｜课程资料集中下载",
+      "verdict": "pass",
+      "note": "第二张横幅底色深（约 #3a5a43），白字比值 7:1 以上，人工判通过。",
+      "by": "闫嘉宝"
+    }
+  ]
+}

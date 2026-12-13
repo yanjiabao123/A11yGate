@@ -1,0 +1,15 @@
+{
+  "id": "p02",
+  "page": "P01",
+  "kind": "accept",
+  "note": "给无 alt 的横幅图补 alt。期望：接受，1.1.1 少 1 条。",
+  "ops": [
+    {
+      "locator": "body>main:nth-child(2)>section:nth-child(1)>div:nth-child(3)>img:nth-child(1)｜",
+      "path": "body>main:nth-child(2)>section:nth-child(1)>div:nth-child(3)>img:nth-child(1)",
+      "property": "alt",
+      "from": null,
+      "to": "课程资料封面"
+    }
+  ]
+}

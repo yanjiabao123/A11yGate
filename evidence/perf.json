@@ -1,0 +1,195 @@
+{
+  "generatedAt": "2026-12-13T11:31:52.518Z",
+  "source": "tools/verify-p4.mjs",
+  "machine": {
+    "platform": "linux",
+    "osRelease": "7.0.0-56-generic",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9D25 126-Core Processor",
+    "cpuCount": 4,
+    "totalMemGB": 7.8,
+    "node": "v24.22.1",
+    "browser": "Playwright 自带 Chromium"
+  },
+  "criterion": {
+    "regularPageMs": 800,
+    "boundaryPageMs": 2000,
+    "boundaryElementThreshold": 10000,
+    "note": "常规页与边界页分档判，理由见 spec/变更申请-02.md。auditMs 不含浏览器启动（预启动在计时外）。"
+  },
+  "summary": {
+    "regular": {
+      "minMs": 48,
+      "maxMs": 139
+    },
+    "boundary": {
+      "minMs": 1927,
+      "maxMs": 1927
+    },
+    "allWithinBudget": true
+  },
+  "pages": [
+    {
+      "page": "C01",
+      "tier": "regular",
+      "elementCount": 36,
+      "byteSize": 3434,
+      "auditMs": 139,
+      "budgetMs": 800,
+      "withinBudget": true
+    },
+    {
+      "page": "C02",
+      "tier": "regular",
+      "elementCount": 43,
+      "byteSize": 3968,
+      "auditMs": 73,
+      "budgetMs": 800,
+      "withinBudget": true
+    },
+    {
+      "page": "C03",
+      "tier": "regular",
+      "elementCount": 48,
+      "byteSize": 3046,
+      "auditMs": 82,
+      "budgetMs": 800,
+      "withinBudget": true
+    },
+    {
+      "page": "R01",
+      "tier": "regular",
+      "elementCount": 87,
+      "byteSize": 5819,
+      "auditMs": 94,
+      "budgetMs": 800,
+      "withinBudget": true
+    },
+    {
+      "page": "R02",
+      "tier": "regular",
+      "elementCount": 75,
+      "byteSize": 5174,
+      "auditMs": 86,
+      "budgetMs": 800,
+      "withinBudget": true
+    },
+    {
+      "page": "R03",
+      "tier": "regular",
+      "elementCount": 90,
+      "byteSize": 5208,
+      "auditMs": 93,
+      "budgetMs": 800,
+      "withinBudget": true
+    },
+    {
+      "page": "P01",
+      "tier": "regular",
+      "elementCount": 43,
+      "byteSize": 4110,
+      "auditMs": 99,
+      "budgetMs": 800,
+      "withinBudget": true
+    },
+    {
+      "page": "P02",
+      "tier": "regular",
+      "elementCount": 53,
+      "byteSize": 3525,
+      "auditMs": 95,
+      "budgetMs": 800,
+      "withinBudget": true
+    },
+    {
+      "page": "P03",
+      "tier": "regular",
+      "elementCount": 42,
+      "byteSize": 3077,
+      "auditMs": 52,
+      "budgetMs": 800,
+      "withinBudget": true
+    },
+    {
+      "page": "P04",
+      "tier": "regular",
+      "elementCount": 54,
+      "byteSize": 4017,
+      "auditMs": 74,
+      "budgetMs": 800,
+      "withinBudget": true
+    },
+    {
+      "page": "P05",
+      "tier": "regular",
+      "elementCount": 25,
+      "byteSize": 2395,
+      "auditMs": 92,
+      "budgetMs": 800,
+      "withinBudget": true
+    },
+    {
+      "page": "P06",
+      "tier": "regular",
+      "elementCount": 50,
+      "byteSize": 4465,
+      "auditMs": 48,
+      "budgetMs": 800,
+      "withinBudget": true
+    },
+    {
+      "page": "P07",
+      "tier": "regular",
+      "elementCount": 27,
+      "byteSize": 2874,
+      "auditMs": 67,
+      "budgetMs": 800,
+      "withinBudget": true
+    },
+    {
+      "page": "P08",
+      "tier": "regular",
+      "elementCount": 22,
+      "byteSize": 2065,
+      "auditMs": 71,
+      "budgetMs": 800,
+      "withinBudget": true
+    },
+    {
+      "page": "P09",
+      "tier": "regular",
+      "elementCount": 33,
+      "byteSize": 2644,
+      "auditMs": 51,
+      "budgetMs": 800,
+      "withinBudget": true
+    },
+    {
+      "page": "P10",
+      "tier": "regular",
+      "elementCount": 36,
+      "byteSize": 2967,
+      "auditMs": 55,
+      "budgetMs": 800,
+      "withinBudget": true
+    },
+    {
+      "page": "P11",
+      "tier": "regular",
+      "elementCount": 44,
+      "byteSize": 3107,
+      "auditMs": 74,
+      "budgetMs": 800,
+      "withinBudget": true
+    },
+    {
+      "page": "P12",
+      "tier": "boundary",
+      "elementCount": 21414,
+      "byteSize": 3900000,
+      "auditMs": 1927,
+      "budgetMs": 2000,
+      "withinBudget": true
+    }
+  ]
+}

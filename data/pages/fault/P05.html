@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>字号与对比度边界 · 样例页</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #1a1a1a;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  a { color: #1f3b57; }
+  .site-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 32px; background: #1f3b57; }
+  .site-header .brand { color: #ffffff; font-size: 20px; font-weight: 700; }
+  .site-header h2 { margin: 0; color: #ffffff; font-size: 18px; }
+  .site-nav a { color: #ffffff; text-decoration: none; margin-left: 24px; }
+  main { max-width: 820px; padding: 32px; }
+  h1 { margin: 0 0 8px; font-size: 30px; }
+  h2 { margin: 24px 0 10px; font-size: 22px; }
+  h3 { margin: 18px 0 8px; font-size: 18px; }
+  .sample { margin: 10px 0; }
+  .s-999 { font-size: 24px; color: #999999; }
+  .s-949494 { font-size: 24px; color: #949494; }
+  .s-979797 { font-size: 18.66px; font-weight: 700; color: #979797; }
+  footer { margin-top: 40px; padding: 20px 32px; background: #eef2f7; color: #3d4852; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <h2>排版规范 · 字号对照</h2>
+  <nav class="site-nav" aria-label="主导航">
+    <a href="#samples">样本</a>
+    <a href="#rules">规则说明</a>
+  </nav>
+</header>
+
+<main>
+  <h1>字号与对比度边界</h1>
+  <p>本页把正常文本与大字的分界放在一起，方便对照。二十四像素与十八点六六像素粗体各取一个样本。</p>
+
+  <h2 id="samples">大字样本</h2>
+  <p class="sample s-999">这一段是二十四像素的灰字，比值二点八五，低于大字阈值。</p>
+  <p class="sample s-949494">这一段也是二十四像素的灰字，比值三点零三，刚好过大字阈值。</p>
+  <p class="sample s-979797">这一段是十八点六六像素加粗的灰字，比值二点九二，同样落在阈值下方。</p>
+
+  <h3></h3>
+  <p>上面留了一个空标题，用来检查标题内容为空的判定。</p>
+
+  <h2 id="rules">规则说明</h2>
+  <p>正常文本的比值门槛比大字高，字号与字重任一达标就按大字算，两个门槛都写在配置里，代码不写死。</p>
+</main>
+
+<footer>
+  <p>排版规范示例页，样本仅用于审计演示。</p>
+</footer>
+</body>
+</html>
